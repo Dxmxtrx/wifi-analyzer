@@ -1,0 +1,45 @@
+{
+  "name": "wifi-analyzer",
+  "version": "1.0.0",
+  "description": "Analisador de redes Wi-Fi desktop em tempo real",
+  "main": "electron/main.js",
+  "scripts": {
+    "start:frontend": "cross-env BROWSER=none npm --prefix frontend start",
+    "start:electron": "wait-on http://localhost:3000 && cross-env ELECTRON_START_URL=http://localhost:3000 electron .",
+    "dev": "concurrently -k \"npm run start:frontend\" \"npm run start:electron\"",
+    "build:frontend": "npm --prefix frontend run build",
+    "start:prod": "npm run build:frontend && electron .",
+    "dist:win": "npm run build:frontend && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.dxmxtrx.wifianalyzer",
+    "productName": "Wi-Fi Analyzer",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/build/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "wait-on": "^8.0.1"
+  }
+}

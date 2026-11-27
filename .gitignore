@@ -1,0 +1,15 @@
+# Dependências
+node_modules/
+
+# Builds e executáveis do Electron / React
+dist/
+frontend/build/
+
+# Logs e variáveis de ambiente
+*.log
+.env
+.env.local
+
+# Sistema / Editor
+.DS_Store
+Thumbs.db
